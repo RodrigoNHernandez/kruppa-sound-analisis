@@ -1,0 +1,31 @@
+# Compilacion
+build/
+out/
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+_deps/
+
+# Visual Studio / VS Code / JetBrains
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.sln.docstates
+*.vcxproj.user
+
+# Binarios intermedios
+*.obj
+*.o
+*.pdb
+*.ilk
+*.exp
+*.lib
+*.dll
+*.exe
+*.vst3
+
+# Sistema
+Thumbs.db
+.DS_Store
