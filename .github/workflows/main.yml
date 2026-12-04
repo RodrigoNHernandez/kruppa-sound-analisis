@@ -1,0 +1,28 @@
+name: Build VST3 (Windows)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configurar
+        run: cmake -B build -A x64
+
+      - name: Compilar
+        run: cmake --build build --config Release --parallel
+
+      - name: Pruebas del motor de analisis
+        run: ctest --test-dir build -C Release --output-on-failure
+
+      - name: Guardar VST3
+        uses: actions/upload-artifact@v4
+        with:
+          name: Kruppa-Sound-Analisis-VST3-Windows
+          path: build/KruppaSoundAnalisis_artefacts/Release/VST3/
