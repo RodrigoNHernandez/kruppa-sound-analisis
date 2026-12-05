@@ -31,7 +31,7 @@ void KruppaProcessor::processBlock (juce::AudioBuffer<float>& buffer, juce::Midi
 
     // El plugin es transparente: el audio pasa sin modificarse; solo se mide.
     if (buffer.getNumChannels() >= meterChannels)
-        meter.process (buffer.getArrayOfReadPointer(), buffer.getNumSamples());
+        meter.process (buffer.getArrayOfReadPointers(), buffer.getNumSamples());
 }
 
 juce::AudioProcessorEditor* KruppaProcessor::createEditor()
